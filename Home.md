@@ -1,10 +1,10 @@
-# Oracle Contract
+# UBKOracle Contract
 
-Welcome to the Oracle contract documentation. This is a robust, production-grade price oracle system for decentralized financial applications.
+Welcome to the UBKOracle contract documentation. This is a robust, production-grade price oracle system for decentralized financial applications.
 
 ## Overview
 
-The Oracle contract provides normalized 1e18-precision prices for all supported assets through a flexible, multi-source architecture with comprehensive safety mechanisms.
+The UBKOracle contract provides normalized 1e18-precision prices for all supported assets through a flexible, multi-source architecture with comprehensive safety mechanisms.
 
 ## Key Features
 
@@ -15,8 +15,12 @@ The Oracle contract provides normalized 1e18-precision prices for all supported 
 - **Emergency Controls** - Pausable mode and fallback mechanisms
 
 ## Quick Start
-
 ```solidity
+// Init oracle contract.
+UBKOracle oracle = new UBKOracle(); 
+
+//Define feeds, 4626 mappings etc..
+
 // Get cached price (reverts if stale)
 uint256 price = oracle.getPrice(tokenAddress);
 
