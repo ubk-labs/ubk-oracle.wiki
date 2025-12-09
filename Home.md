@@ -17,15 +17,19 @@ The UBKOracle contract provides normalized 1e18-precision prices for all support
 ## Quick Start
 ```solidity
 // Init oracle contract.
-UBKOracle oracle = new UBKOracle(); 
+UBKOracle oracle = new UBKOracle(_admin); 
 
-//Define feeds, 4626 mappings etc..
+// For any asset, you need to do the same steps.
+// Define feeds, 4626 mappings etc.
+
+// Define the stale periods for the asset using setStalePeriod(tokenAddr,threshold). Will revert otherwise.
+oracle.setStalePeriod(tokenAddress, 2 hour);
+
+// Fetch fresh price and update cache. Should ideally be keeper driven.
+uint256 freshPrice = oracle.fetchAndUpdatePrice(tokenAddress);
 
 // Get cached price (reverts if stale)
 uint256 price = oracle.getPrice(tokenAddress);
-
-// Fetch fresh price and update cache
-uint256 freshPrice = oracle.fetchAndUpdatePrice(tokenAddress);
 
 // Check price freshness
 bool isFresh = oracle.isPriceFresh(tokenAddress);
